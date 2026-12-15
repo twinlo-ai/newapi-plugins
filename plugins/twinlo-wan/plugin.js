@@ -255,7 +255,7 @@ export const meta = {
     en: "Wan video generation via the upstream; by the caller's region, a transfer service can copy finished videos to your own storage (falls back to the upstream link)",
     zh: "万相视频生成；可按调用方所在地区，由转存服务把生成的视频复制到自己的存储并返回新链接，失败时返回上游原链接",
   },
-  version: "1.5.0-twinlo.1",
+  version: "1.5.0-twinlo.2",
   author: { name: "Twinlo (based on QuantumNous alibaba 1.5.0)" },
   // twinlo: bound to type-61 channels only, through the channel's plugin key.
   allowedHosts: TWINLO_ALLOWED_HOSTS,
@@ -1550,6 +1550,10 @@ function twinloCleanMessage(message, httpStatus) {
     }
   }
   text = text
+    // The official checks name the model family; callers know our model names.
+    .replace(/unsupported wan3\.0 input\.media/gi, "unsupported input.media")
+    .replace(/wan3\.0-video(?:-prime)? requires prompt or input\.media/gi, "prompt or input.media is required")
+    .replace(/\bwan3\.0(?:-video)?(?:-prime)?(?: models)?/gi, "this model")
     .replace(/^plugin \S+ hook \S+ failed:\s*/i, "")
     .replace(/^(?:Type|Range|Syntax|Reference)?Error:\s*/, "")
     .replace(/\s+at \S+ \([^)]*:\d+:\d+\)\s*$/, "")
