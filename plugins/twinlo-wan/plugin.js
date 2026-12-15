@@ -3,9 +3,10 @@
 const WAN_MODELS = {
   "wan3.0-video": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
   "wan3.0-video-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
-  // twinlo: the upstream's names for Wan3.0, with its limits and wire format.
-  happywan: { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
-  "happywan-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
+  // twinlo: the upstream's names for Wan3.0, with its wire format. The
+  // upstream takes 2-45 s ("duration must be -1 or an integer from 2 to 45").
+  happywan: { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
+  "happywan-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
   "wan2.7-t2v": { kind: "t2v", resolutions: ["720P", "1080P"], defaultResolution: "1080P", maxDuration: 15 },
   "wan2.7-i2v": { kind: "media", resolutions: ["720P", "1080P"], defaultResolution: "1080P", maxDuration: 15 },
   "wan2.6-t2v": { kind: "size", resolutions: ["720P", "1080P"], defaultResolution: "1080P", maxDuration: 15 },
@@ -255,7 +256,7 @@ export const meta = {
     en: "Wan video generation via the upstream; by the caller's region, a transfer service can copy finished videos to your own storage (falls back to the upstream link)",
     zh: "万相视频生成；可按调用方所在地区，由转存服务把生成的视频复制到自己的存储并返回新链接，失败时返回上游原链接",
   },
-  version: "1.5.0-twinlo.2",
+  version: "1.5.0-twinlo.3",
   author: { name: "Twinlo (based on QuantumNous alibaba 1.5.0)" },
   // twinlo: bound to type-61 channels only, through the channel's plugin key.
   allowedHosts: TWINLO_ALLOWED_HOSTS,
