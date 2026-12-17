@@ -339,7 +339,7 @@ export const meta = {
     en: "Doubao Seedance via the upstream; by the caller's region, a transfer service can copy finished videos to your own storage (falls back to the upstream link)",
     zh: "豆包 Seedance；可按调用方所在地区，由转存服务把生成的视频复制到自己的存储并返回新链接，失败时返回上游原链接",
   },
-  version: "1.5.0-twinlo.11",
+  version: "1.5.0-twinlo.12",
   author: { name: "Twinlo (based on QuantumNous doubao 1.5.0)" },
   // twinlo: bound to type-61 channels only, through the channel's plugin key.
   allowedHosts: TWINLO_ALLOWED_HOSTS,
@@ -395,7 +395,7 @@ export const meta = {
     { method: "GET", path: "/api/v3/contents/generations/tasks/:task_id", type: "query", render: "taskStatus" },
     // The vendor image API answers synchronously and has no task to re-query;
     // the complete response is delivered once and never persisted.
-    { method: "POST", path: "/api/v3/images/generations", type: "submit", decode: "createImage", render: "imageCreated", retainResult: false },
+    { method: "POST", path: "/api/v3/images/generations", type: "submit", decode: "createImage", render: "imageCreated", retainResult: false, models: Object.keys(IMAGE_MODELS) },
   ],
   protocols: [
     { name: "openai_responses", supports: ["stream", "sync", "background"] },
